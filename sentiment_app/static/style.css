@@ -1,0 +1,182 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary: #4FB6B0;
+    --primary-soft: #1F2E2C;
+    --accent: #7C6EE6;
+
+    --bg-main: #0F172A;
+    --card-bg: #111827;
+
+    --text-dark: #E5E7EB;
+    --text-light: #9CA3AF;
+    --border-light: #1F2937;
+
+    --positive: #22C55E;
+    --neutral: #F59E0B;
+    --negative: #EF4444;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, rgba(79,182,176,0.15), transparent 40%),
+        radial-gradient(circle at bottom right, rgba(124,110,230,0.18), transparent 45%),
+        var(--bg-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+    color: var(--text-dark);
+}
+
+/* Main Card */
+.container {
+    width: 100%;
+    max-width: 560px;
+    background: var(--card-bg);
+    padding: 40px 36px;
+    border-radius: 28px;
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.06),
+        0 8px 16px rgba(0, 0, 0, 0.04);
+    animation: fadeUp 0.6s ease;
+    border: 1px solid var(--border-light);
+}
+
+/* Header */
+h1 {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 28px;
+}
+
+/* Input */
+textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 18px 20px;
+    border-radius: 18px;
+    border: 1.5px solid var(--border-light);
+    font-size: 15px;
+    line-height: 1.6;
+    resize: vertical;
+    background: #020617;
+    color: var(--text-dark);
+    transition: all 0.25s ease;
+}
+
+textarea::placeholder {
+    color: #9CA3AF;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #020617;
+    box-shadow: 0 0 0 5px rgba(79, 182, 176, 0.15);
+}
+
+/* Button */
+button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px 0;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #FFFFFF;
+    border: none;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(79, 182, 176, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(79, 182, 176, 0.45);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Result Box */
+.result {
+    margin-top: 30px;
+    padding: 22px;
+    border-radius: 20px;
+    background: #020617;
+    border: 1px solid var(--border-light);
+    text-align: center;
+    animation: fadeUp 0.5s ease;
+}
+
+.result h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+/* Sentiment States */
+.positive {
+    color: var(--positive);
+    font-weight: 700;
+}
+
+.neutral {
+    color: var(--neutral);
+    font-weight: 700;
+}
+
+.negative {
+    color: var(--negative);
+    font-weight: 700;
+}
+
+.score {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-top: 6px;
+}
+
+/* Animations */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .container {
+        padding: 32px 24px;
+        border-radius: 22px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+}

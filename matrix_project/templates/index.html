@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Matrix Operations Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .glow {
+            box-shadow: 0 0 0 rgba(99, 102, 241, 0.0);
+            transition: box-shadow 0.3s ease;
+        }
+        .glow:hover {
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.45);
+        }
+
+        .slide-up {
+            animation: slideUp 0.6s ease-out;
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pulse-soft {
+            animation: pulseSoft 2.5s infinite;
+        }
+        @keyframes pulseSoft {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.85;
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-gray-900 via-slate-900 to-black text-gray-200">
+
+    <div class="max-w-4xl mx-auto py-16 px-6 fade-in">
+        <div class="bg-gray-900 rounded-2xl shadow-2xl p-8 border border-indigo-500/30 slide-up">
+
+            <h1 class="text-3xl font-bold text-center bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400
+bg-clip-text text-transparent mb-2 pulse-soft">
+                MatrixLab
+            </h1>
+            <p class="text-center text-indigo-300 mb-8">
+                A dark‑mode matrix calculator powered by NumPy
+            </p>
+
+            <form method="post" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-300">Matrix A</label>
+                    <textarea name="matrix_a" rows="4" required
+                        class="w-full rounded-lg bg-gray-800 border border-gray-700 p-3 text-sm text-gray-200
+focus:ring-2 focus:ring-indigo-500 focus:outline-none glow"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-300">Matrix B (if required)</label>
+                    <textarea name="matrix_b" rows="4"
+                        class="w-full rounded-lg bg-gray-800 border border-gray-700 p-3 text-sm text-gray-200
+focus:ring-2 focus:ring-indigo-500 focus:outline-none glow"></textarea>
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium mb-1 text-gray-300">Operation</label>
+                    <select name="operation"
+                        class="w-full rounded-lg bg-gray-800 border border-gray-700 p-3 text-sm text-gray-200
+focus:ring-2 focus:ring-indigo-500 focus:outline-none glow">
+                        <option value="add">Addition</option>
+                        <option value="sub">Subtraction</option>
+                        <option value="mul">Multiplication</option>
+                        <option value="transpose">Transpose</option>
+                        <option value="determinant">Determinant</option>
+                    </select>
+                </div>
+
+                <div class="md:col-span-2">
+                    <button type="submit"
+                        class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500
+text-white font-semibold text-sm hover:opacity-90 transition-all duration-300 glow">
+                        Calculate
+                    </button>
+                </div>
+            </form>
+
+            {% if result is not none %}
+            <div class="mt-8 fade-in">
+                <h3 class="text-lg font-semibold text-indigo-300 mb-2">Result</h3>
+                <pre class="bg-gray-800 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto">{{ result }}</pre>
+            </div>
+            {% endif %}
+
+            {% if error %}
+            <div class="mt-6 fade-in bg-red-900 border border-red-700 text-red-300 rounded-lg p-3 text-sm">
+                {{ error }}
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</body>
+</html>
